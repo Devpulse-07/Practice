@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kokan Ratnagiri — Jewel of the Arabian Coast</title>
+  <meta name="description" content="Explore the beaches, forts, Alphonso mangoes, and serene coastal culture of Ratnagiri, Konkan." />
+  <style>
+    :root {
+      --primary: #0f766e;       /* Arabian Sea Teal */
+      --primary-dark: #115e59;
+      --accent: #f59e0b;        /* Alphonso Mango Gold */
+      --laterite: #b45309;      /* Konkan Jambha Stone */
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--laterite);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #d97706 130%);
+      color: #ffffff;
+      padding: 5.5rem 1.25rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      opacity: 0.94;
+      margin-bottom: 2rem;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1c1917;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    /* Stats Bar */
+    .stats {
+      max-width: 1040px;
+      margin: -2.2rem auto 0;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stats-grid {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      padding: 1.5rem;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 1.25rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      position: relative;
+    }
+
+    .bg-beach { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .bg-fort { background: linear-gradient(135deg, #9a3412, #ea580c); }
+    .bg-temple { background: linear-gradient(135deg, #b45309, #fbbf24); }
+    .bg-heritage { background: linear-gradient(135deg, #0f766e, #2dd4bf); }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    /* Flavors Section */
+    .flavors-wrapper {
+      background: #f5f5f4;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .flavor-card {
+      background: var(--surface);
+      padding: 1.6rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .flavor-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    .flavor-card h3 {
+      margin-bottom: 0.45rem;
+      font-size: 1.15rem;
+    }
+
+    .flavor-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Travel Info */
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .info-box h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.1rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .info-box li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Contact / Test Form */
+    .contact-card {
+      max-width: 650px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fafaf9;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--primary);
+      background: #ffffff;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: #115e59;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #1c1917;
+      color: #d6d3d1;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    footer p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 1rem 1.5rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">🌴 Kokan <span>Ratnagiri</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#places">Places</a></li>
+          <li><a href="#flavors">Food & Produce</a></li>
+          <li><a href="#travel">Travel Guide</a></li>
+          <li><a href="#contact">Plan Trip</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="badge">✨ Maharashtra's Coastal Gem</span>
+      <h1>Discover the Serene Beauty of Ratnagiri</h1>
+      <p>
+        From golden beaches and historic sea forts to world-famous Hapus mangoes and lush laterite hills — experience the authentic soul of Konkan.
+      </p>
+      <div class="btn-group">
+        <a href="#places" class="btn btn-primary">Explore Destinations</a>
+        <a href="#contact" class="btn btn-outline">Plan a Visit</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Highlights -->
+  <div class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>167 km</h3>
+        <p>Pristine Arabian Coastline</p>
+      </div>
+      <div class="stat-item">
+        <h3>GI Tagged</h3>
+        <p>Authentic Ratnagiri Hapus</p>
+      </div>
+      <div class="stat-item">
+        <h3>300+ Yrs</h3>
+        <p>Maratha Coastal Forts</p>
+      </div>
+      <div class="stat-item">
+        <h3>Oct – May</h3>
+        <p>Ideal Travel Window</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Places to Visit -->
+  <section id="places">
+    <div class="section-header">
+      <h2>Top Places in Ratnagiri</h2>
+      <p>Filter destinations by category to explore beaches, forts, and cultural landmarks.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Spots</button>
+      <button class="filter-btn" data-filter="beach">Beaches</button>
+      <button class="filter-btn" data-filter="fort">Forts</button>
+      <button class="filter-btn" data-filter="heritage">Temples & Heritage</button>
+    </div>
+
+    <div class="grid" id="placesGrid">
+      <article class="card" data-category="temple heritage">
+        <div class="card-banner bg-temple">
+          🛕
+          <span class="card-tag">Temple & Beach</span>
+        </div>
+        <div class="card-body">
+          <h3>Ganpatipule</h3>
+          <p>Famous for the 400-year-old Swayambhu Ganpati temple sitting right beside a pristine white-sand coastline.</p>
+          <div class="card-meta">📍 25 km north of Ratnagiri town</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="fort">
+        <div class="card-banner bg-fort">
+          🏰
+          <span class="card-tag">Sea Fort</span>
+        </div>
+        <div class="card-body">
+          <h3>Ratnadurg Fort</h3>
+          <p>A horseshoe-shaped fortress surrounded on three sides by the Arabian Sea, offering panoramic sunset views and Bhagwati Mandir.</p>
+          <div class="card-meta">📍 4 km from Ratnagiri city center</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="beach">
+        <div class="card-banner bg-beach">
+          🌊
+          <span class="card-tag">Scenic Drive</span>
+        </div>
+        <div class="card-body">
+          <h3>Aare Ware Beach</h3>
+          <p>Twin crescent beaches separated by a scenic coastal cliff road overlooking deep turquoise waters.</p>
+          <div class="card-meta">📍 On the Ratnagiri–Ganpatipule route</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="heritage">
+        <div class="card-banner bg-heritage">
+          🏛️
+          <span class="card-tag">Heritage</span>
+        </div>
+        <div class="card-body">
+          <h3>Thibaw Palace</h3>
+          <p>Built in 1910 for the exiled King Thibaw of Burma, featuring striking laterite stone architecture and Burmese-style roofs.</p>
+          <div class="card-meta">📍 Thibaw Point, Ratnagiri</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="fort">
+        <div class="card-banner bg-fort">
+          🗼
+          <span class="card-tag">Fort & Lighthouse</span>
+        </div>
+        <div class="card-body">
+          <h3>Jaigad Fort</h3>
+          <p>Perched on a cliff where the Shastri River meets the Arabian Sea, paired with a historic coastal lighthouse.</p>
+          <div class="card-meta">📍 20 km north of Ganpatipule</div>
+        </div>
+      </article>
+
+      <article class="card" data-category="beach">
+        <div class="card-banner bg-beach">
+          🐢
+          <span class="card-tag">Eco Tourism</span>
+        </div>
+        <div class="card-body">
+          <h3>Velas Turtle Beach</h3>
+          <p>Known across India for its community-led Olive Ridley sea turtle conservation festival held every spring.</p>
+          <div class="card-meta">📍 Mandangad Taluka, North Ratnagiri</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Food & Produce -->
+  <div class="flavors-wrapper" id="flavors">
+    <section>
+      <div class="section-header">
+        <h2>Taste of Konkan</h2>
+        <p>Ratnagiri is celebrated across India for its coastal cuisine and orchard harvests.</p>
+      </div>
+
+      <div class="grid">
+        <div class="flavor-card">
+          <span class="flavor-icon">🥭</span>
+          <h3>Ratnagiri Hapus (Alphonso)</h3>
+          <p>Known as the king of mangoes, prized for its unmistakable aroma, saffron-gold pulp, and rich sweetness during April–May.</p>
+        </div>
+
+        <div class="flavor-card">
+          <span class="flavor-icon">🥤</span>
+          <h3>Solkadhi & Kokum</h3>
+          <p>A refreshing pink digestive drink crafted from fresh coconut milk, dried kokum (amsul), garlic, and green chilies.</p>
+        </div>
+
+        <div class="flavor-card">
+          <span class="flavor-icon">🐟</span>
+          <h3>Konkani Seafood Thali</h3>
+          <p>Crispy rava-fried Surmai or Pomfret served with spicy coconut fish curry, bhakri, and steamed rice.</p>
+        </div>
+
+        <div class="flavor-card">
+          <span class="flavor-icon">🌰</span>
+          <h3>Cashews & Jackfruit</h3>
+          <p>Roasted Konkan cashews (Kaju), crunchy jackfruit chips (Phanas), and traditional steamed Ukadiche Modak.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Travel Guide -->
+  <section id="travel">
+    <div class="section-header">
+      <h2>Travel & Connectivity</h2>
+      <p>Everything you need to plan a smooth coastal getaway.</p>
+    </div>
+
+    <div class="travel-grid">
+      <div class="info-box">
+        <h3>🚂 How to Reach</h3>
+        <ul>
+          <li><strong>By Train:</strong> Ratnagiri Station is a major halt on the scenic Konkan Railway (Mumbai, Pune, Goa).</li>
+          <li><strong>By Road:</strong> Connected via NH-66 Mumbai–Goa Highway and scenic ghat routes from Kolhapur/Satara.</li>
+          <li><strong>Nearest Hubs:</strong> ~330 km from Mumbai, ~300 km from Pune.</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h3>🌤️ Best Seasons</h3>
+        <ul>
+          <li><strong>Winter (Oct–Feb):</strong> Cool sea breeze, calm beaches, ideal for sightseeing.</li>
+          <li><strong>Summer (Mar–May):</strong> Mango orchards in full bloom & Velas Turtle Festival.</li>
+          <li><strong>Monsoon (Jun–Sep):</strong> Dramatic waterfalls, lush green hills, and misty forts.</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h3>🏡 Stay Options</h3>
+        <ul>
+          <li>MTDC Beach Resorts at Ganpatipule and Velneshwar.</li>
+          <li>Traditional Konkani homestays serving authentic home-cooked meals.</li>
+          <li>Boutique coastal villas along Aare Ware and Mandavi.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Sample Form -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Plan Your Ratnagiri Itinerary</h2>
+      <p>Test the interactive form below to simulate a travel inquiry.</p>
+    </div>
+
+    <div class="contact-card">
+      <form id="tripForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="e.g., Aarav Kulkarni" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="season">Preferred Season</label>
+          <select id="season">
+            <option value="Winter (Oct - Feb)">Winter (Oct – Feb) — Pleasant Weather</option>
+            <option value="Summer (Mar - May)">Summer (Mar – May) — Hapus Mango Season</option>
+            <option value="Monsoon (Jun - Sep)">Monsoon (Jun – Sep) — Lush Greenery</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Places You Want to Cover</label>
+          <textarea id="notes" rows="3" placeholder="Ganpatipule, Ratnadurg Fort, Aare Ware..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Test Inquiry</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Kokan Ratnagiri — Sample Deployment Site</strong></p>
+    <p>Built with pure HTML, CSS & JavaScript for static hosting tests.</p>
+    <p style="margin-top: 0.8rem;"><a href="#">↑ Back to top</a></p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Place Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#placesGrid .card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        cards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Sample Form Submission Handler
+    const tripForm = document.getElementById('tripForm');
+    const formStatus = document.getElementById('formStatus');
+
+    tripForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const season = document.getElementById('season').value;
+
+      formStatus.style.display = 'block';
+      formStatus.textContent = `Thank you, ${name}! Your sample Ratnagiri trip request for "${season}" was recorded (client-side test).`;
+      tripForm.reset();
+    });
+  </script>
+</body>
+</html>
